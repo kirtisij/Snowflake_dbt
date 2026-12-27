@@ -9,7 +9,7 @@ WITH CTE AS (
 			{{STATION_OF_YEAR('STARTED_AT')}} as STATION_OF_YEAR,
             {{past_future('STARTED_AT')}} PAST_FUTURE
 		from
-		{{ source('demo', 'bike') }}
+		{{ ref('stg_bike') }}
 		
 		where STARTED_AT != 'started_at'
 		)
